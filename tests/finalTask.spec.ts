@@ -6,7 +6,7 @@ import { ShopHomePage } from '../pages/automationExercise/ShopHomePage';
 test.describe('Final task: e-commerce shopping flow', () => {
     // test describe groups all of the tests of the e-commerce shopping flow for the final task
 
-    test.only('TC-SHOP-009 Subscription: subscribing from the footer shows a success message', async ({ page }) => {
+    test('TC-SHOP-009 Subscription: subscribing from the footer shows a success message', async ({ page }) => {
 
         await epic('Marketing');
         await feature('Newsletter');
