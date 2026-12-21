@@ -7,6 +7,8 @@ export class ShopHomePage extends BaseShopPage {
     readonly subscriptionButton: Locator;
     readonly subscriptionSuccessMessage: Locator;
     readonly loggedInAsText: Locator;
+    readonly signupLoginLink: Locator;
+
 
 
     constructor(page: Page) {
@@ -16,6 +18,7 @@ export class ShopHomePage extends BaseShopPage {
         this.subscriptionButton = page.locator('#subscribe');
         this.subscriptionSuccessMessage = page.getByText('You have been successfully subscribed!');
         this.loggedInAsText = page.locator('a', { hasText: 'Logged in as' });
+        this.signupLoginLink = page.getByRole('link', { name: 'Signup / Login' });
     }
 
 
@@ -40,4 +43,7 @@ export class ShopHomePage extends BaseShopPage {
         await expect(this.loggedInAsText).toHaveText(`Logged in as ${name}`);
     }
 
+    async goToSignupLogin(): Promise<void> {
+        await this.signupLoginLink.click();
+    }
 }

@@ -1,14 +1,58 @@
 import { test, expect } from '../fixtures/authenticatedShopPage';
 import { epic, feature, story, severity, Severity } from 'allure-js-commons';
-import { generateUser } from '../utils/generateUser';
+import { generateUser, generateCard } from '../utils/generateUser';
+;
 
 test.describe('Final task: e-commerce shopping flow', () => {
     test.beforeEach(async ({ page }) => {
         // block Google ads, they cover buttons and make tests fail
         await page.route('**/*googlesyndication.com/**', (route) => route.abort());
     });
-
     // test describe groups all of the tests of the e-commerce shopping flow for the final task
+
+    test('TC-SHOP-001 Happy path: full shopping flow (register -> browse -> checkout)', async ({ homePage, signupLoginPage, accountCreationPage, productsPage, cartPage, checkoutPage, paymentPage, paymentConfirmationPage, shopApi, shopUser }) => {
+        await epic('Shopping');
+        await feature('Checkout');
+        await story('Full E2E flow');
+        await severity(Severity.CRITICAL);
+
+        await homePage.open();
+        await homePage.assertOnPage();
+        await homePage.goToSignupLogin();
+
+        await signupLoginPage.assertOnPage();
+        await signupLoginPage.startSignup(shopUser.name, shopUser.email);
+
+        await accountCreationPage.assertOnPage();
+        await accountCreationPage.fillAccountForm(shopUser);
+        await accountCreationPage.createAccount();
+        await accountCreationPage.assertAccountCreated();
+        await accountCreationPage.continue();
+
+        await homePage.assertLoggedInAs(shopUser.name);
+
+        await productsPage.open();
+        await productsPage.assertOnPage();
+        await productsPage.addProductToCart(0);
+        await productsPage.viewCart();
+
+        await cartPage.assertOnPage();
+        await cartPage.proceedToCheckout();
+
+        await checkoutPage.assertOnPage();
+        await checkoutPage.assertDeliveryAddress(shopUser);
+        await checkoutPage.placeOrder();
+
+        await paymentPage.assertOnPage();
+        await paymentPage.pay(generateCard(shopUser));
+
+        await paymentConfirmationPage.assertOrderPlaced();
+        await paymentConfirmationPage.assertOrderIdShown();
+
+        await shopApi.deleteAccount(shopUser.email, shopUser.password);
+    });
+
+
 
     test('TC-SHOP-002 Search: keyword search returns only matching products', async ({ page, productsPage, productDetailPage }) => {
         await epic('Shopping');

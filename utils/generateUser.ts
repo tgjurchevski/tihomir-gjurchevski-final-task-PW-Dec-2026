@@ -12,6 +12,14 @@ export type ShopUser = {
     mobileNumber: string;
 };
 
+export type ShopCard = {
+    nameOnCard: string;
+    cardNumber: string;
+    cvc: string;
+    expiryMonth: string;
+    expiryYear: string;
+};
+
 function randomNumber(max: number): number {
     return Math.floor(Math.random() * max);
 }
@@ -32,4 +40,17 @@ export function generateUser(): ShopUser {
         mobileNumber: `Mobile${id}`
     };
 }
+
+
+export function generateCard(user: ShopUser): ShopCard {
+    return {
+        nameOnCard: `${user.firstName} ${user.lastName}`,
+        cardNumber: '4111111111111111',
+        cvc: '123',
+        expiryMonth: '12',
+        expiryYear: '2030'
+    };
+}
+
+
 
