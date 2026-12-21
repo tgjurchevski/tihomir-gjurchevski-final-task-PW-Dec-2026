@@ -7,6 +7,10 @@ export class ProductsPage extends BaseShopPage {
     readonly searchButton: Locator;
     readonly productCards: Locator;
     readonly productNames: Locator;
+    readonly addedModal: Locator;
+    readonly continueShoppingButton: Locator;
+    readonly viewCartLink: Locator;
+
 
     constructor(page: Page) {
         super(page);
@@ -15,6 +19,9 @@ export class ProductsPage extends BaseShopPage {
         this.searchButton = page.locator('#submit_search');
         this.productCards = page.locator('.features_items .product-image-wrapper');
         this.productNames = page.locator('.features_items .product-image-wrapper .productinfo p');
+        this.addedModal = page.locator('#cartModal');
+        this.continueShoppingButton = page.getByRole('button', { name: 'Continue Shopping' });
+        this.viewCartLink = this.addedModal.getByRole('link', { name: 'View Cart' });
     }
 
     async open(): Promise<void> {
@@ -47,5 +54,21 @@ export class ProductsPage extends BaseShopPage {
 
     async openProductDetails(index: number): Promise<void> {
         await this.productCards.nth(index).getByRole('link', { name: 'View Product' }).click();
+    }
+
+    async addProductToCart(index: number): Promise<void> {
+        const card = this.productCards.nth(index);
+        await card.hover();
+        await card.locator('.product-overlay').getByText('Add to cart').click();
+        await expect(this.addedModal).toBeVisible();
+    }
+
+    async continueShopping(): Promise<void> {
+        await this.continueShoppingButton.click();
+        await expect(this.addedModal).not.toBeVisible();
+    }
+
+    async viewCart(): Promise<void> {
+        await this.viewCartLink.click();
     }
 }

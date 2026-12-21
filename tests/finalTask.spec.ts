@@ -3,6 +3,11 @@ import { epic, feature, story, severity, Severity } from 'allure-js-commons';
 import { generateUser } from '../utils/generateUser';
 
 test.describe('Final task: e-commerce shopping flow', () => {
+    test.beforeEach(async ({ page }) => {
+        // block Google ads, they cover buttons and make tests fail
+        await page.route('**/*googlesyndication.com/**', (route) => route.abort());
+    });
+
     // test describe groups all of the tests of the e-commerce shopping flow for the final task
 
     test('TC-SHOP-002 Search: keyword search returns only matching products', async ({ page, productsPage, productDetailPage }) => {
@@ -24,6 +29,29 @@ test.describe('Final task: e-commerce shopping flow', () => {
             await expect(productDetailPage.category).toContainText('Dress');
             await page.goBack();
         }
+    });
+
+    test('TC-SHOP-003 Cart: adding multiple products updates the item count', async ({ productsPage, cartPage }) => {
+        await epic('Shopping');
+        await feature('Cart');
+        await story('Add multiple products');
+        await severity(Severity.NORMAL);
+
+        await productsPage.open();
+        await productsPage.assertOnPage();
+
+        await productsPage.addProductToCart(0);
+        await productsPage.continueShopping();
+
+        await productsPage.addProductToCart(1);
+        await productsPage.viewCart();
+        await cartPage.assertOnPage();
+        await cartPage.assertCartItemsCount(2);
+
+        // the cart page has no overall total, only a total per row, so each row total is checked
+        await cartPage.assertProductRow('Blue Top', 'Rs. 500');
+        await cartPage.assertProductRow('Men Tshirt', 'Rs. 400');
+
     });
 
     test('TC-SHOP-005 Product detail: product information page shows correct data', async ({ productsPage, productDetailPage }) => {
