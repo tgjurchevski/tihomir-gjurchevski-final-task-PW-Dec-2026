@@ -5,7 +5,9 @@ export type Product = {
     name: string;
     price: string;
     brand: string;
-    category: object;
+    category: {
+        category: string;
+    };
 }
 
 export type ProductsResponse = {
@@ -22,6 +24,15 @@ export class ShopApiClient {
 
     async getProducts(): Promise<ProductsResponse> {
         const response = await this.request.get('/api/productsList');
+        return response.json();
+    }
+
+    async searchProducts(keyword: string): Promise<ProductsResponse> {
+        const response = await this.request.post('/api/searchProduct', {
+            form: {
+                search_product: keyword
+            }
+        });
         return response.json();
     }
 }

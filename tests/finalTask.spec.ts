@@ -107,6 +107,23 @@ test.describe('Final task: e-commerce shopping flow', () => {
         const ids = body.products.map((product) => product.id);
         expect(new Set(ids).size).toBe(ids.length);
     });
+
+    test.only('TC-SHOP-007 API: POST /api/searchProduct returns matching results', async ({ shopApi }) => {
+        await epic("API")
+        await feature("Products API")
+        await story("Search products")
+        await severity(Severity.NORMAL);
+
+        const body = await shopApi.searchProducts('top');
+
+        expect(body.responseCode).toBe(200);
+        expect(body.products.length).toBeGreaterThan(0);
+
+        for (const product of body.products) {
+            const nameAndCategory = (product.name + ' ' + product.category.category).toLowerCase();
+            expect(nameAndCategory).toContain('top');
+        }
+    });
     test('TC-SHOP-009 Subscription: subscribing from the footer shows a success message', async ({ homePage }) => {
         await epic('Marketing');
         await feature('Newsletter');
