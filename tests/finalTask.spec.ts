@@ -85,6 +85,28 @@ test.describe('Final task: e-commerce shopping flow', () => {
         await productDetailPage.assertProductDetailsVisible();
     });
 
+    test('TC-SHOP-006 API: GET /api/productsList returns a valid product list', async ({ shopApi }) => {
+        await epic("API")
+        await feature("Products API")
+        await story("List all products")
+        await severity(Severity.CRITICAL);
+
+        const body = await shopApi.getProducts();
+
+        expect(body.responseCode).toBe(200);
+        expect(body.products.length).toBeGreaterThan(0);
+
+        for (const product of body.products) {
+            expect(product).toHaveProperty('id');
+            expect(product).toHaveProperty('name');
+            expect(product).toHaveProperty('price');
+            expect(product).toHaveProperty('brand');
+            expect(product).toHaveProperty('category');
+        }
+
+        const ids = body.products.map((product) => product.id);
+        expect(new Set(ids).size).toBe(ids.length);
+    });
     test('TC-SHOP-009 Subscription: subscribing from the footer shows a success message', async ({ homePage }) => {
         await epic('Marketing');
         await feature('Newsletter');

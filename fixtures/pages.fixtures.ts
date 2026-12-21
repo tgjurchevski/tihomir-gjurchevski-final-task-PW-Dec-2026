@@ -4,12 +4,14 @@ import { ProductsPage } from '../pages/automationExercise/ProductsPage';
 import { ProductDetailPage } from '../pages/automationExercise/ProductDetailPage';
 import { CartPage } from '../pages/automationExercise/CartPage';
 export { expect } from '@playwright/test';
+import { ShopApiClient } from '../utils/shopApiClient';
 
 type PageObjects = {
     homePage: ShopHomePage;
     productsPage: ProductsPage;
     productDetailPage: ProductDetailPage;
     cartPage: CartPage;
+    shopApi: ShopApiClient;
 };
 
 export const test = base.extend<PageObjects>({
@@ -25,6 +27,9 @@ export const test = base.extend<PageObjects>({
 
     cartPage: async ({ page }, use) => {
         await use(new CartPage(page));
+    },
+    shopApi: async ({ request }, use) => {
+        await use(new ShopApiClient(request));
     },
 });
 
