@@ -8,7 +8,7 @@ import { ProductDetailPage } from '../pages/automationExercise/ProductDetailPage
 test.describe('Final task: e-commerce shopping flow', () => {
     // test describe groups all of the tests of the e-commerce shopping flow for the final task
 
-    test.only('TC-SHOP-005 Product detail: product information page shows correct data', async ({ page }) => {
+    test('TC-SHOP-005 Product detail: product information page shows correct data', async ({ page }) => {
         await epic('Shopping');
         await feature('Product detail');
         await story('Product information page');
