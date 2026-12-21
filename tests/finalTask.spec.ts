@@ -1,7 +1,6 @@
 import { test, expect } from '../fixtures/authenticatedShopPage';
 import { epic, feature, story, severity, Severity } from 'allure-js-commons';
 import { generateUser, generateCard } from '../utils/generateUser';
-;
 
 test.describe('Final task: e-commerce shopping flow', () => {
     test.beforeEach(async ({ page }) => {
@@ -52,8 +51,6 @@ test.describe('Final task: e-commerce shopping flow', () => {
 
         await shopApi.deleteAccount(shopUser.email, shopUser.password);
     });
-
-
 
     test('TC-SHOP-002 Search: keyword search returns only matching products', async ({ page, productsPage, productDetailPage }) => {
         await epic('Shopping');
@@ -131,9 +128,9 @@ test.describe('Final task: e-commerce shopping flow', () => {
     });
 
     test('TC-SHOP-006 API: GET /api/productsList returns a valid product list', async ({ shopApi }) => {
-        await epic("API")
-        await feature("Products API")
-        await story("List all products")
+        await epic('API');
+        await feature('Products API');
+        await story('List all products');
         await severity(Severity.CRITICAL);
 
         const body = await shopApi.getProducts();
@@ -154,9 +151,9 @@ test.describe('Final task: e-commerce shopping flow', () => {
     });
 
     test('TC-SHOP-007 API: POST /api/searchProduct returns matching results', async ({ shopApi }) => {
-        await epic("API")
-        await feature("Products API")
-        await story("Search products")
+        await epic('API');
+        await feature('Products API');
+        await story('Search products');
         await severity(Severity.NORMAL);
 
         const body = await shopApi.searchProducts('top');
@@ -171,9 +168,9 @@ test.describe('Final task: e-commerce shopping flow', () => {
     });
 
     test('TC-SHOP-008 API: POST /api/searchProduct with missing parameter returns 400', async ({ shopApi }) => {
-        await epic("API")
-        await feature("Products API")
-        await story("Missing parameter")
+        await epic('API');
+        await feature('Products API');
+        await story('Missing parameter');
         await severity(Severity.MINOR);
 
         const body = await shopApi.searchProductsWithoutKeyword();
