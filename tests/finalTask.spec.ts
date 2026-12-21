@@ -54,6 +54,23 @@ test.describe('Final task: e-commerce shopping flow', () => {
 
     });
 
+    test('TC-SHOP-004 Cart: removing a product updates the cart', async ({ productsPage, cartPage }) => {
+        await epic('Shopping');
+        await feature('Cart');
+        await story('Remove product');
+        await severity(Severity.NORMAL);
+
+        await productsPage.open();
+        await productsPage.addProductToCart(0);
+        await productsPage.viewCart();
+        await cartPage.assertOnPage();
+        await cartPage.assertCartItemsCount(1);
+
+        await cartPage.removeProductFromCart('Blue Top');
+        await cartPage.assertCartIsEmpty();
+        await cartPage.assertOnPage();
+    });
+
     test('TC-SHOP-005 Product detail: product information page shows correct data', async ({ productsPage, productDetailPage }) => {
         await epic('Shopping');
         await feature('Product Detail');
