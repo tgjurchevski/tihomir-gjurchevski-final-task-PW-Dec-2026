@@ -108,7 +108,7 @@ test.describe('Final task: e-commerce shopping flow', () => {
         expect(new Set(ids).size).toBe(ids.length);
     });
 
-    test.only('TC-SHOP-007 API: POST /api/searchProduct returns matching results', async ({ shopApi }) => {
+    test('TC-SHOP-007 API: POST /api/searchProduct returns matching results', async ({ shopApi }) => {
         await epic("API")
         await feature("Products API")
         await story("Search products")
