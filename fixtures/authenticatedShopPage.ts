@@ -23,6 +23,7 @@ export const test = base.extend<AuthenticationFixtures>({
 
         await use(page);
 
+        // cleanup after use() works like test.afterEach, but only for tests that use this fixture
         await shopApi.deleteAccount(shopUser.email, shopUser.password);
     },
 
