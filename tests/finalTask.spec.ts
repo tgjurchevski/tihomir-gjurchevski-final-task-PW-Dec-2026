@@ -5,7 +5,7 @@ import { generateUser } from '../utils/generateUser';
 test.describe('Final task: e-commerce shopping flow', () => {
     // test describe groups all of the tests of the e-commerce shopping flow for the final task
 
-    test.only('TC-SHOP-002 Search: keyword search returns only matching products', async ({ page, productsPage, productDetailPage }) => {
+    test('TC-SHOP-002 Search: keyword search returns only matching products', async ({ page, productsPage, productDetailPage }) => {
         await epic('Shopping');
         await feature('Product Search');
         await story('Keyword search');
