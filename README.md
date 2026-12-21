@@ -34,4 +34,4 @@ npx playwright test --project=automation-exercise
 - **Order ID.** The confirmation page does not show an order ID as text. The number is only in the URL (`/payment_done/500`) and in the "Download Invoice" link (`/download_invoice/500`), and it is the order total, not a real ID. TC-SHOP-001 checks the "Download Invoice" link.
 - **Google ads** are blocked with `page.route()` in `test.beforeEach`, because they cover buttons and break the cart tests.
 - **"Proceed To Checkout"** is an `<a>` without `href`, so it is found by text, not by role.
-- The site sometimes answers with "under heavy load" or a bot check page ("One moment, please...") on CI. Failed tests are retried (1 locally, 2 on CI); if a whole run fails on that page, re-run the job.
+- - **Flaky tests.** The public site sometimes answers with "under heavy load", returns HTML instead of JSON from the API, or shows a bot check page ("One moment, please...") on CI. Failed tests are retried (1 locally, 2 on CI), so a test can be reported as "flaky": it failed on the first try and passed on the retry. That is the site, not the test code. If a whole CI run fails on the bot page, re-run the job.
