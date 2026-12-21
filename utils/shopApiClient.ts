@@ -1,4 +1,6 @@
 import { APIRequestContext } from '@playwright/test';
+import { ShopUser } from './generateUser';
+
 
 export type Product = {
     id: number;
@@ -53,5 +55,34 @@ export class ShopApiClient {
                 password
             }
         });
+    }
+
+    async createAccount(user: ShopUser): Promise<void> {
+        await this.request.post('/api/createAccount', {
+            form: {
+                name: user.name,
+                email: user.email,
+                password: user.password,
+                firstname: user.firstName,
+                lastname: user.lastName,
+                address1: user.address,
+                country: user.country,
+                state: user.state,
+                city: user.city,
+                zipcode: user.zipcode,
+                mobile_number: user.mobileNumber,
+            }
+        });
+    }
+
+    async verifyLogin(email: string, password: string): Promise<boolean> {
+        const response = await this.request.post('/api/verifyLogin', {
+            form: {
+                email,
+                password
+            }
+        });
+        const body = await response.json();
+        return body.responseCode === 200;
     }
 }
