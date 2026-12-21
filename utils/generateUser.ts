@@ -1,5 +1,15 @@
 export type ShopUser = {
+    name: string;
     email: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+    address: string;
+    country: string;
+    state: string;
+    city: string;
+    zipcode: string;
+    mobileNumber: string;
 };
 
 function randomNumber(max: number): number {
@@ -7,9 +17,19 @@ function randomNumber(max: number): number {
 }
 
 export function generateUser(): ShopUser {
-    const random = randomNumber(10000);
+    const id = `${Date.now()}${randomNumber(10000)}`;
     return {
-        email: `user${random}@example.com`
+        name: `user${id}`,
+        email: `user${id}@example.com`,
+        password: `password${id}`,
+        firstName: `FirstName${id}`,
+        lastName: `LastName${id}`,
+        address: `Street${id}`,
+        country: `Canada`,
+        state: `State${id}`,
+        city: `City${id}`,
+        zipcode: `Zipcode${id}`,
+        mobileNumber: `Mobile${id}`
     };
 }
 

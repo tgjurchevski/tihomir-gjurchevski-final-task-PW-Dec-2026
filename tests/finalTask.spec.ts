@@ -1,4 +1,4 @@
-import { test, expect } from '../fixtures/pages.fixtures';
+import { test, expect } from '../fixtures/authenticatedShopPage';
 import { epic, feature, story, severity, Severity } from 'allure-js-commons';
 import { generateUser } from '../utils/generateUser';
 
@@ -149,5 +149,19 @@ test.describe('Final task: e-commerce shopping flow', () => {
         await homePage.assertOnPage();
         await homePage.subscribe(generateUser().email);
         await homePage.assertSubscriptionSuccess();
+    });
+
+    test('TC-SHOP-010 Session: authenticated user is redirected away from the login page', async ({ authenticatedShopPage, homePage, shopUser }) => {
+        await epic('Auth');
+        await feature('Session');
+        await story('Redirect logged-in user');
+        await severity(Severity.MINOR);
+
+        await authenticatedShopPage.goto('/login');
+        await authenticatedShopPage.waitForURL('/');
+
+        await expect(authenticatedShopPage).toHaveURL('/');
+        await homePage.assertOnPage();
+        await homePage.assertLoggedInAs(shopUser.name);
     });
 });

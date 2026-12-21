@@ -5,6 +5,8 @@ import { ProductDetailPage } from '../pages/automationExercise/ProductDetailPage
 import { CartPage } from '../pages/automationExercise/CartPage';
 export { expect } from '@playwright/test';
 import { ShopApiClient } from '../utils/shopApiClient';
+import { SignupLoginPage } from '../pages/automationExercise/SignupLoginPage';
+import { AccountCreationPage } from '../pages/automationExercise/AccountCreationPage';
 
 type PageObjects = {
     homePage: ShopHomePage;
@@ -12,6 +14,8 @@ type PageObjects = {
     productDetailPage: ProductDetailPage;
     cartPage: CartPage;
     shopApi: ShopApiClient;
+    signupLoginPage: SignupLoginPage;
+    accountCreationPage: AccountCreationPage;
 };
 
 export const test = base.extend<PageObjects>({
@@ -30,6 +34,12 @@ export const test = base.extend<PageObjects>({
     },
     shopApi: async ({ request }, use) => {
         await use(new ShopApiClient(request));
+    },
+    signupLoginPage: async ({ page }, use) => {
+        await use(new SignupLoginPage(page));
+    },
+    accountCreationPage: async ({ page }, use) => {
+        await use(new AccountCreationPage(page));
     },
 });
 

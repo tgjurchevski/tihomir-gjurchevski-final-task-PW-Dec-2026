@@ -45,4 +45,13 @@ export class ShopApiClient {
         const response = await this.request.post('/api/searchProduct');
         return response.json();
     }
+
+    async deleteAccount(email: string, password: string): Promise<void> {
+        await this.request.delete('/api/deleteAccount', {
+            form: {
+                email,
+                password
+            }
+        });
+    }
 }
