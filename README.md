@@ -30,6 +30,7 @@ npx playwright test --project=automation-exercise
 ## Notes about the application
 
 - **Search matches name or category.** Searching "dress" also returns "Sleeveless Unicorn Patch Gown - Pink" (category "Dress"). Searching "top" via the API also returns "Little Girls Mr. Panda Shirt" (category "Tops & Shirts"). That is why TC-SHOP-002 and TC-SHOP-007 check the name or the category.
+- **Product grid wait.** Opening `/products` does not call `/api/productsList`; the grid comes ready from the server. That is why `ProductsPage.open()` uses `page.waitForResponse('**/products')` instead of `/api/productsList`.
 - **Order ID.** The confirmation page does not show an order ID as text. The number is only in the URL (`/payment_done/500`) and in the "Download Invoice" link (`/download_invoice/500`), and it is the order total, not a real ID. TC-SHOP-001 checks the "Download Invoice" link.
 - **Google ads** are blocked with `page.route()` in `test.beforeEach`, because they cover buttons and break the cart tests.
 - **"Proceed To Checkout"** is an `<a>` without `href`, so it is found by text, not by role.
