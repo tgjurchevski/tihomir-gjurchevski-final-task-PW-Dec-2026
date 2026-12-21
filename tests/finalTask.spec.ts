@@ -41,6 +41,7 @@ test.describe('Final task: e-commerce shopping flow', () => {
 
         await checkoutPage.assertOnPage();
         await checkoutPage.assertDeliveryAddress(shopUser);
+        await checkoutPage.addOrderComment('Please deliver after 5pm');
         await checkoutPage.placeOrder();
 
         await paymentPage.assertOnPage();
