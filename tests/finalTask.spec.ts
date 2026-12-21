@@ -124,6 +124,21 @@ test.describe('Final task: e-commerce shopping flow', () => {
             expect(nameAndCategory).toContain('top');
         }
     });
+
+    test('TC-SHOP-008 API: POST /api/searchProduct with missing parameter returns 400', async ({ shopApi }) => {
+        await epic("API")
+        await feature("Products API")
+        await story("Missing parameter")
+        await severity(Severity.MINOR);
+
+        const body = await shopApi.searchProductsWithoutKeyword();
+
+        expect(body).toEqual({
+            responseCode: 400,
+            message: 'Bad request, search_product parameter is missing in POST request.'
+        })
+    });
+
     test('TC-SHOP-009 Subscription: subscribing from the footer shows a success message', async ({ homePage }) => {
         await epic('Marketing');
         await feature('Newsletter');

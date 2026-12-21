@@ -15,6 +15,11 @@ export type ProductsResponse = {
     products: Product[];
 }
 
+export type ErrorResponse = {
+    responseCode: number;
+    message: string;
+}
+
 export class ShopApiClient {
     readonly request: APIRequestContext;
 
@@ -33,6 +38,11 @@ export class ShopApiClient {
                 search_product: keyword
             }
         });
+        return response.json();
+    }
+
+    async searchProductsWithoutKeyword(): Promise<ErrorResponse> {
+        const response = await this.request.post('/api/searchProduct');
         return response.json();
     }
 }
